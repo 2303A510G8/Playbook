@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - PlayBook</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ======== Global Styles (Same as index.html) ======== */
+        :root {
+            --primary-blue: #0d6efd;
+            --secondary-accent: #28a745; 
+            --dark-bg: #1a1a1a;
+            --text-light: #f8f9fa;
+            --text-dark: #343a40;
+            --card-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            --hover-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            --border-radius-lg: 1rem;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: #f0f2f5; 
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* ======== Navbar (Same as index.html) ======== */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: var(--card-shadow);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-blue) !important;
+            display: flex;
+            align-items: center;
+        }
+        .navbar-brand .bi { font-size: 2rem; margin-right: 0.5rem; }
+        .navbar-nav .nav-link { font-weight: 500; color: var(--text-dark); transition: color 0.3s ease; }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active { color: var(--primary-blue); }
+        .btn-playbook-primary {
+            background-color: var(--primary-blue); border-color: var(--primary-blue); color: #fff;
+            font-weight: 600; padding: 0.75rem 1.75rem; border-radius: 0.5rem; transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .btn-playbook-primary:hover {
+            background-color: #0b5ed7; border-color: #0b5ed7;
+            transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0, 100, 255, 0.3);
+            color: #fff;
+        }
+        .btn-playbook-outline {
+            border: 2px solid var(--primary-blue); color: var(--primary-blue);
+            font-weight: 600; padding: 0.75rem 1.75rem; border-radius: 0.5rem; transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .btn-playbook-outline:hover {
+            background-color: var(--primary-blue); color: #fff;
+            transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0, 100, 255, 0.2);
+        }
+        
+        a {
+            text-decoration: none;
+        }
+        
+        /* ======== Page Layout ======== */
+        .page-header {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Profile Sidebar */
+        .profile-sidebar {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            position: sticky;
+            top: 100px;
+        }
+        .profile-sidebar img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            border: 4px solid #eee;
+        }
+        .profile-sidebar h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.25rem;
+        }
+        .profile-sidebar p {
+            color: #6c757d;
+            margin-bottom: 1.5rem;
+        }
+        .profile-nav .nav-link {
+            padding: 0.75rem 1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .profile-nav .nav-link.active {
+            background-color: #e6f0ff;
+            color: var(--primary-blue);
+        }
+        .profile-nav .nav-link .bi {
+            margin-right: 0.75rem;
+        }
+        
+        /* Booking Card */
+        .booking-card {
+            background-color: #fff;
+            padding: 0;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        .booking-card-header {
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eee;
+        }
+        .booking-card-header h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0;
+        }
+        .booking-card-header p {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+        .booking-card-body {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        .booking-card-body img {
+            width: 100px;
+            height: 100px;
+            border-radius: 0.75rem;
+            object-fit: cover;
+            margin-right: 1.5rem;
+        }
+        .booking-details .detail-item {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .booking-details .detail-item .bi {
+            color: var(--primary-blue);
+            margin-right: 0.5rem;
+        }
+        .booking-card-footer {
+            padding: 1rem 1.5rem;
+            background-color: #f8f9fa;
+            border-top: 1px solid #eee;
+            text-align: right;
+        }
+        
+        .badge.bg-success { background-color: var(--secondary-accent) !important; }
+        .badge.bg-secondary { background-color: #6c757d !important; }
+
+        /* ======== NEW: Star Rating CSS ======== */
+        .star-rating-input {
+            display: flex;
+            flex-direction: row-reverse; /* This reverses the star order */
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        /* Hide the actual radio buttons */
+        .star-rating-input input[type="radio"] {
+            display: none;
+        }
+        /* Style the labels (stars) */
+        .star-rating-input label {
+            font-size: 2.5rem;
+            color: #e0e0e0; /* Default empty star color */
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 0 0.2rem;
+        }
+        /* When a radio is checked, color all preceding stars */
+        .star-rating-input input[type="radio"]:checked ~ label {
+            color: #fdac41;
+        }
+        /* On hover, color all preceding stars */
+        .star-rating-input label:hover,
+        .star-rating-input label:hover ~ label {
+            color: #fdac41;
+        }
+
+
+        /* ======== Footer (Same as index.html) ======== */
+        .footer {
+            background-color: var(--dark-bg); color: #a0a0a0; padding-top: 5rem;
+            padding-bottom: 2rem; margin-top: 5rem;
+            border-top-left-radius: var(--border-radius-lg);
+            border-top-right-radius: var(--border-radius-lg);
+        }
+        .footer h5 { color: #fff; font-weight: 600; margin-bottom: 1.5rem; }
+        .footer .nav-link { color: #a0a0a0; padding: 0.4rem 0; transition: color 0.3s ease; }
+        .footer .nav-link:hover { color: var(--primary-blue); }
+        .footer .social-icons .nav-link { font-size: 1.8rem; padding: 0 0.8rem; }
+        .footer .social-icons .nav-link:first-child { padding-left: 0; }
+        .footer p { font-size: 0.95rem; }
+        .footer hr { border-color: #333; margin: 3rem 0; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-rocket-takeoff-fill"></i> PlayBook
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="search-results.html">Browse Venues</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="my-bookings.html">My Bookings</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-playbook-outline" href="login.html">Log Out</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-header">My Account</h1>
+        
+        <div class="row g-4">
+            
+            <div class="col-lg-4">
+                <aside class="profile-sidebar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=120&q=80" alt="Rohan Sharma">
+                    <h3>Rohan Sharma</h3>
+                    <p>rohan.sharma@example.com</p>
+                    
+                    <div class="nav flex-column profile-nav">
+                        <a class="nav-link active" href="my-bookings.html">
+                            <i class="bi bi-calendar-check-fill"></i> My Bookings
+                        </a>
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-person-fill"></i> Profile Settings
+                        </a>
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-credit-card-fill"></i> Payment Methods
+                        </a>
+                        <a class="nav-link" href="login.html">
+                            <i class="bi bi-box-arrow-left"></i> Log Out
+                        </a>
+                    </div>
+                </aside>
+            </div>
+            
+            <div class="col-lg-8">
+                <h2 class="h4 mb-3">Upcoming Bookings</h2>
+                
+                <div class="booking-card">
+                    <div class="booking-card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4>Elite Badminton Arena</h4>
+                            <p>Booking ID: PB-1029384</p>
+                        </div>
+                        <span class="badge bg-success fs-6">Upcoming</span>
+                    </div>
+                    <div class="booking-card-body">
+                        <img src="https://images.unsplash.com/photo-1628178652613-33923d38c641?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=100" alt="Venue">
+                        <div class="booking-details">
+                            <div class="detail-item"><i class="bi bi-calendar-event-fill"></i> <strong>Date:</strong> Sun, 26 Oct 2025</div>
+                            <div class="detail-item"><i class="bi bi-clock-fill"></i> <strong>Time:</strong> 11:00 AM - 12:00 PM</div>
+                            <div class="detail-item"><i class="bi bi-geo-alt-fill"></i> <strong>Location:</strong> Gachibowli, Hyderabad</div>
+                        </div>
+                    </div>
+                    <div class="booking-card-footer">
+                        <a href="#" class="btn btn-playbook-outline btn-sm">Reschedule</a>
+                        <a href="#" class="btn btn-outline-danger btn-sm ms-2">Cancel</a>
+                    </div>
+                </div>
+
+                <h2 class="h4 mt-5 mb-3">Past Bookings</h2>
+                
+                <div class="booking-card">
+                    <div class="booking-card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4>SmashZone Sports Hub</h4>
+                            <p>Booking ID: PB-1028177</p>
+                        </div>
+                        <span class="badge bg-secondary fs-6">Completed</span>
+                    </div>
+                    <div class="booking-card-body">
+                        <img src="https://images.unsplash.com/photo-1571942674268-b3b276d8c387?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=100" alt="Venue">
+                        <div class="booking-details">
+                            <div class="detail-item"><i class="bi bi-calendar-event-fill"></i> <strong>Date:</strong> Sat, 18 Oct 2025</div>
+                            <div class="detail-item"><i class="bi bi-clock-fill"></i> <strong>Time:</strong> 05:00 PM - 06:00 PM</div>
+                            <div class="detail-item"><i class="bi bi-geo-alt-fill"></i> <strong>Location:</strong> Kondapur, Hyderabad</div>
+                        </div>
+                    </div>
+                    <div class="booking-card-footer">
+                        <button type="button" class="btn btn-playbook-outline btn-sm" data-bs-toggle="modal" data-bs-target="#reviewModal">
+                            <i class="bi bi-star-fill"></i> Leave Review
+                        </button>
+                        <a href="venue-details.html" class="btn btn-playbook-primary btn-sm ms-2">Book Again</a>
+                    </div>
+                </div>
+                
+                <div class="booking-card">
+                    <div class="booking-card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4>RACQUET Club</h4>
+                            <p>Booking ID: PB-1027551</p>
+                        </div>
+                        <span class="badge bg-secondary fs-6">Completed</span>
+                    </div>
+                    <div class="booking-card-body">
+                        <img src="https://images.unsplash.com/photo-1521537634584-3859d2b38f8a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=100" alt="Venue">
+                        <div class="booking-details">
+                            <div class="detail-item"><i class="bi bi-calendar-event-fill"></i> <strong>Date:</strong> Fri, 10 Oct 2025</div>
+                            <div class="detail-item"><i class="bi bi-clock-fill"></i> <strong>Time:</strong> 07:00 AM - 09:00 AM</div>
+                            <div class="detail-item"><i class="bi bi-geo-alt-fill"></i> <strong>Location:</strong> Madhapur, Hyderabad</div>
+                        </div>
+                    </div>
+                    <div class="booking-card-footer">
+                        <button type="button" class="btn btn-playbook-outline btn-sm" data-bs-toggle="modal" data-bs-target="#reviewModal">
+                            <i class="bi bi-star-fill"></i> Leave Review
+                        </button>
+                        <a href="venue-details.html" class="btn btn-playbook-primary btn-sm ms-2">Book Again</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: var(--border-radius-lg);">
+                <form action="my-bookings.html"> <div class="modal-header border-0">
+                        <h1 class="modal-title fs-5" id="reviewModalLabel">Leave a Review</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <h3 class="h4">How was your experience?</h3>
+                        
+                        <p class="text-muted">Please select a rating</p>
+                        
+                        <div class="star-rating-input">
+                            <input type="radio" id="star-5" name="rating" value="5"><label for="star-5" class="bi bi-star-fill"></label>
+                            <input type="radio" id="star-4" name="rating" value="4"><label for="star-4" class="bi bi-star-fill"></label>
+                            <input type="radio" id="star-3" name="rating" value="3"><label for="star-3" class="bi bi-star-fill"></label>
+                            <input type="radio" id="star-2" name="rating" value="2"><label for="star-2" class="bi bi-star-fill"></label>
+                            <input type="radio" id="star-1" name="rating" value="1"><label for="star-1" class="bi bi-star-fill"></label>
+                        </div>
+                        
+                        <div class="form-floating text-start">
+                            <textarea class="form-control" placeholder="Leave a comment here" id="reviewComment" style="height: 120px"></textarea>
+                            <label for="reviewComment">Share your experience...</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn btn-playbook-outline" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-playbook-primary" data-bs-dismiss="modal">Submit Review</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="navbar-brand text-white">
+                        <i class="bi bi-rocket-takeoff-fill"></i> PlayBook
+                    </h5>
+                    <p>Connecting athletes with the best sports facilities, making every game a possibility.</p>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <h5>Company</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a href="#" class="nav-link">About Us</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Careers</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Partnerships</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <h5>Support</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a href="#" class="nav-link">Help Center</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">Contact Us</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-12 text-lg-end">
+                    <h5>Connect With Us</h5>
+                    <ul class="nav social-icons justify-content-lg-end">
+                        <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-facebook"></i></a></li>
+                        <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-instagram"></i></a></li>
+                        <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-twitter-x"></i></a></li>
+                        <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-linkedin"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center text-secondary">&copy; 2025 PlayBook. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
